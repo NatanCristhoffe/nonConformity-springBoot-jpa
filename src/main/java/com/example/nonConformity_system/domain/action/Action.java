@@ -1,8 +1,9 @@
-package com.example.nonConformity_system.domain;
+package com.example.nonConformity_system.domain.action;
 
 import java.time.LocalDate;
 
 import com.example.nonConformity_system.domain.enums.ActionStatus;
+import com.example.nonConformity_system.domain.nonconformity.NonConformity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
