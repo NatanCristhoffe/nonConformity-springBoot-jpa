@@ -1,4 +1,5 @@
 package com.example.nonConformity_system.service;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -15,24 +16,51 @@ import com.example.nonConformity_system.service.exceptions.ResourceNotFoundExcep
 public class NonConformityService {
 	@Autowired
 	private NonConformityRepository repository;
-    
-    public StandardNonConformity findById(Long id) {
-    	Optional<StandardNonConformity> nc = repository.findById(id);
-    	return nc.orElseThrow(() -> new ResourceNotFoundException(id));
-    }
-    
-    public NonConformityResponse create(
+
+	public StandardNonConformity findById(Long id) {
+		Optional<StandardNonConformity> nc = repository.findById(id);
+		return nc.orElseThrow(() -> new ResourceNotFoundException(id));
+	}
+
+	public NonConformityResponse create(
     		CreateNonConformityRequest request
     	) {
-    	StandardNonConformity nc = new StandardNonConformity(request.getDescription());
+    	public NonConformityResponse create(CreateNonConformityRequest request) {
+
+    	    Sector impactSector = sectorRepository.findById(request.getImpactSectorId())
+    	        .orElseThrow(() -> new RuntimeException("Sector not found"));
+
+    	    StandardNonConformity nc = new StandardNonConformity(
+    	        request.getTitle(),
+    	        request.getDescription(),
+    	        request.getUrlEvidence(),
+    	        request.isNotifyClient(),
+    	        request.isAffectsSafety(),
+    	        request.getCriticalLevel(),
+    	        request.isHasRelatedRegister(),
+    	        impactSector,
+    	        request.getDispostisionDueDate(),
+    	        request.getStatus(),
+    	        request.getCreatedByUserId(),
+    	        request.getCreatedAt(),
+    	        request.getActions()
+    	    );
+
+    	    repository.save(nc);
+
+    	    return new NonConformityResponse(
+    	        nc.getId(),
+    	        nc.getTitle(),
+    	        nc.getDescription()
+    	    );
+    	}
+
     	repository.save(nc);
     	return new NonConformityResponse(nc.getId(), nc.getDecription());
     }
-    
-    public List<StandardNonConformity> findAll(){
-    	return repository.findAll();
-    }
-    
-    
+
+	public List<StandardNonConformity> findAll() {
+		return repository.findAll();
+	}
 
 }

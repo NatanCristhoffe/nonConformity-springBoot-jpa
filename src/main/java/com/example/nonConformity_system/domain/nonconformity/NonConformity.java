@@ -49,10 +49,7 @@ public abstract class NonConformity {
 	protected NonConformity() {
 		// JPA only (verificar)
 	}
-	
-	public NonConformity(String description){
-		this.description = description;
-	}
+
 	
 	public NonConformity(
 			String title, String description,

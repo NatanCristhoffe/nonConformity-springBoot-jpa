@@ -23,5 +23,11 @@ public class SectorService {
 		return repository.save(obj);
 	}
 	
+	public Sector update(Sector obj) {
+		Sector sc = repository.findById(obj.getId()).orElseThrow(() -> new ResourceNotFoundException(obj.getId()));
+		sc.setName(obj.getName());
+		return repository.save(sc);
+	}
+	
 
 }
